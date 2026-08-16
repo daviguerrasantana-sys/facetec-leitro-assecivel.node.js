@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leitor Acessível Avançado</title>
+    <link rel="stylesheet" href="leitor.style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Leitor Acessível</h1>
+            <p>Cole um link ou escolha um arquivo (HTML, TXT, PDF ou Word) do seu computador.</p>
+        </header>
+
+        <main>
+            <!-- Entrada de Link de Site -->
+            <div class="input-group">
+                <input type="url" id="urlInput" placeholder="Ex: https://pt.wikipedia.org/wiki/Brasil" aria-label="Campo para colar o link do site">
+                <button id="btnLer">Ler em Voz Alta</button>
+                <button id="btnParar" class="btn-parar">Parar Leitura</button>
+            </div>
+
+            <!-- Upload de Arquivo Local -->
+            <div class="file-upload-group">
+                <p class="titulo-upload">Ou carregue um arquivo do seu computador:</p>
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <label for="arquivoInput" class="btn-arquivo" tabindex="0" role="button">
+                        📁 Escolher Arquivo
+                    </label>
+                    <button id="btnRemoverArquivo" class="btn-parar" style="display: none; padding: 12px; font-size: 1rem;">
+                        ❌ Remover Arquivo
+                    </button>
+                </div>
+                <!-- Agora aceita pdf, docx, txt e html -->
+                <input type="file" id="arquivoInput" accept=".html,.txt,.pdf,.docx" class="input-file-oculto">
+                <span id="nomeArquivoSelecionado" class="nome-arquivo">Nenhum arquivo selecionado</span>
+            </div>
+
+            <section id="resultado" aria-live="polite">
+            </section>
+        </main>
+    </div>
+
+    <!-- Bibliotecas Externas para ler PDF e Word -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    
+    <!-- Seu script -->
+    <script src="leitor.script.js"></script>
+</body>
+</html>
